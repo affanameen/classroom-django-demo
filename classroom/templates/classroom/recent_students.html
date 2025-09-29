@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recent Students</title>
+</head>
+<body>
+    <h1>Students joined in last {{ days }} days</h1>
+    {% if is_empty %}
+        <p>No students joined in the last {{ days }} days.</p>
+    {% else %}
+        <ul>
+        {% for student in students %}
+        <li>{{ student.name }} (Joined: {{ student.join_date }})</li>
+        {% endfor %}
+        </ul>
+        <p>Total: {{ count }}</p>
+    {% endif %}
+</body>
+</html>
